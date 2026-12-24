@@ -75,7 +75,7 @@ The OEL is a six-task smart image-classifier comparison using a five-class CIFAR
 - [OEL solution notes and run guide](open-ended-lab/README.md)
 - [Original OEL brief](open-ended-lab/Computer_Vision_OEL_mehmood_anwar.pdf)
 
-The OEL notebook selects exactly 1,000 training and 200 test images per class for airplane, automobile, bird, cat and deer. CIFAR-10 is loaded by Keras, so no dataset upload is needed. No OEL accuracy or runtime is claimed until the notebook has been run in Colab.
+The OEL notebook selects exactly 1,000 training and 200 test images per class for airplane, automobile, bird, cat and deer. CIFAR-10 is loaded by Keras, so no dataset upload is needed. Frozen VGG16 led the local Jupyter CPU run with 66.3% test accuracy and 0.6623 macro F1. The augmented CNN reached 62.2%, the original CNN reached 60.2%, and HOG + SVM reached 49.5%.
 
 ## Technology stack
 
@@ -92,7 +92,7 @@ The OEL notebook selects exactly 1,000 training and 200 test images per class fo
 
 ### OEL dependencies
 
-The notebook installs OpenCV, scikit-image and scikit-learn in its first setup cell. Google Colab supplies TensorFlow/Keras and downloads CIFAR-10 automatically. A GPU runtime is recommended for the CNN and VGG16 training cells.
+The notebook checks for and installs missing packages including OpenCV, scikit-image and scikit-learn in its first setup cell. Google Colab supplies TensorFlow/Keras and downloads CIFAR-10 automatically. A GPU runtime is recommended for the CNN and VGG16 training cells.
 
 ## Repository layout
 
@@ -107,6 +107,9 @@ computer-vision-lab/
 ├── assignments/
 │   └── Assignment01–Assignment04/ # Brief transcription, notebook and Word report
 └── open-ended-lab/
+    ├── outputs/
+    ├── smart_image_classifier.py
+    ├── FA-23-BSCS-530_Muhammad_Zain_OEL_Report.pdf
     ├── Computer_Vision_OEL_mehmood_anwar.pdf
     ├── FA-23-BSCS-530_Muhammad_Zain_OEL.ipynb
     └── README.md
@@ -114,12 +117,9 @@ computer-vision-lab/
 
 ## Outputs and reproducibility
 
-The OEL notebook records all figures, metrics, model summaries and the final recommendation in its Colab output when run. The notebook has not been executed here, so this README does not present invented scores, screenshots or timings. The task Word reports contain blank output screenshot spaces for later insertion.
+The [executed OEL notebook](open-ended-lab/FA-23-BSCS-530_Muhammad_Zain_OEL.ipynb) includes the original CPU outputs. See the [task gallery](open-ended-lab/outputs/) and [numbered Python source](open-ended-lab/smart_image_classifier.py). The other lab reports retain their screenshot spaces.
 
 The OEL fixes the random seed and samples the same train/test subset for the three baseline models. Neural-network training may still vary slightly by Colab runtime, framework version and GPU. VGG16 weights download from Keras on first use.
 
 ---
 **Course:** Computer Vision Lab · **Course code:** CSE6508 · **Instructor:** Mehmood Anwar
-
-
-
